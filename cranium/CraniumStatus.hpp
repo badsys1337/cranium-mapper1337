@@ -1,0 +1,42 @@
+﻿#pragma once
+#include <Windows.h>
+enum class CraniumStatus : UINT
+{
+    OK = 0,
+    ERR_DRIVER_DELETE_FAILED = 1,
+    ERR_DRIVER_ALREADY_UNLOADED = 2,
+    WARN_ETW_MUTE_FAILED = 3,
+    ERR_NO_MEMORY = 4,
+    ERR_READ_FAILED = 5,
+    ERR_PATTERN_NOT_FOUND = 6,
+    ERR_WRITE_FAILED = 7,
+    ERR_ACCESS_DENIED = 8,
+    ERR_KERNEL_ADDRESS_NOT_FOUND = 9,
+    ERR_EXPORT_NOT_FOUND = 10,
+    ERR_MODULE_NOT_FOUND = 11,
+    ERR_HOOK_FAILED = 12,
+    ERR_NOT_FOUND = 13,
+    ERR_LOCK_FAILED = 14,
+    ERR_RESOLVE_FAILED = 15,
+    ERR_SYSGATE_MODULE_NOT_FOUND = 16,
+    ERR_SYSGATE_HOOK_FAILED = 17,
+    ERR_SYSGATE_HOOK_DETECTED = 18,
+    ERR_SYSGATE_CALL_FAILED = 19,
+    ERR_RESOLVER_ADDRESS_NOT_FOUND = 20,
+    WARN_PROBE_SUSPICIOUS_ENV = 21,
+    WARN_PROBE_DEBUGGER = 22,
+    WARN_PROBE_VM = 23,
+    WARN_PROBE_SANDBOX = 24,
+    WARN_PROBE_HYPERVISOR = 25,
+    WARN_PROBE_MANUFACTURER = 26,
+    WARN_PROBE_MAC = 27,
+    WARN_PROBE_NEW_INSTALL = 28,
+    WARN_PROBE_LOW_END = 29,
+    WARN_PROBE_USB = 30,
+    WARN_PROBE_DBG_PROCESS = 31,
+    WARN_PROBE_DBG_TIMING = 32,
+
+};
+
+inline bool CraniumSucceeded(CraniumStatus e) { return e == CraniumStatus::OK; }
+inline bool CraniumFailed(CraniumStatus e) { return e != CraniumStatus::OK; }
